@@ -1,34 +1,52 @@
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.Scanner;
 
 public class Maxcount {
-    private ArrayList<Integer> arr;
+   private ArrayList<Integer> arr = new ArrayList();
 
-    public Maxcount() {
-        arr = new ArrayList<>();
-        Scanner sc = new Scanner(System.in);
-        System.out.println("Enter the number of elements in the array:");
-        int n = sc.nextInt();
-        System.out.println("Enter the elements:");
-        for (int i = 0; i < n; i++) {
-            arr.add(sc.nextInt()); 
-        }
-        sc.close();
-    }
+   public Maxcount() {
+      Scanner var1 = new Scanner(System.in);
+      System.out.println("Enter the number of elements in the array:");
+      int var2 = var1.nextInt();
 
-    public int maxCount() {
-        if (arr.isEmpty()) return 0;
-        int max = arr.get(0);
-        for (int num : arr) {
-            if (num > max) {
-                max = num;
+      if (var2 <= 0) {
+         System.out.println("No elements to input.");
+         return;
+      }
+
+      System.out.println("Enter the elements:");
+      for(int var3 = 0; var3 < var2; ++var3) {
+         this.arr.add(var1.nextInt());
+      }
+
+      // Do not close System.in scanner
+      // var1.close();
+   }
+
+   public int maxCount() {
+      if (this.arr.isEmpty()) {
+         System.out.println("Array is empty. No maximum value.");
+         return 0;
+      } else {
+         int var1 = this.arr.get(0);
+         Iterator var2 = this.arr.iterator();
+
+         while(var2.hasNext()) {
+            int var3 = (Integer)var2.next();
+            if (var3 > var1) {
+               var1 = var3;
             }
-        }
-        return max;
-    }
+         }
 
-    public static void main(String[] args) {
-        Maxcount mc = new Maxcount();
-        System.out.println("Maximum value: " + mc.maxCount());
-    }
+         return var1;
+      }
+   }
+
+   public static void main(String[] var0) {
+      Maxcount var1 = new Maxcount();
+      if (!var1.arr.isEmpty()) {
+         System.out.println("Maximum value: " + var1.maxCount());
+      }
+   }
 }
