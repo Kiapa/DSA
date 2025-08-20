@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.Scanner;
+import java util.*;
 
 public class Maxcount {
    private ArrayList<Integer> arr = new ArrayList();
@@ -46,7 +47,7 @@ public class Maxcount {
    public static void main(String[] var0) {
       Maxcount var1 = new Maxcount();
       if (!var1.arr.isEmpty()) {
-         System.out.println("Maximum value: " + var1.maxCount());
+         System.out.println("Maximum value of the array: " + var1.maxCount());
       }
    }
 }
